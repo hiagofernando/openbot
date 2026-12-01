@@ -1,12 +1,15 @@
 services:
   openbot:
-    image: ghcr.io/nightly-labs/openbot:latest
+    image: ghcr.io/nightly-labs/openbot:0.81.3
     restart: unless-stopped
     security_opt:
       - seccomp=./seccomp.json
       - no-new-privileges:true
     shm_size: 1g
     stop_grace_period: 60s
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 0.5
     volumes:
       - openbot-data:/data
 
